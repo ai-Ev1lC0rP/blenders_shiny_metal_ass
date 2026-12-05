@@ -1,0 +1,806 @@
+{
+ "name": "SPINE-1 open-spine turbofan",
+ "units": "metres; the glTF is Y-up, so the engine axis is +X and its top is +Y",
+ "files": {
+  "heavy": "engine_heavy.glb",
+  "light": "engine_light.glb"
+ },
+ "bytes": {
+  "heavy": 3524152,
+  "light": 1380404
+ },
+ "sections": [
+  {
+   "id": "inlet",
+   "label": "Inlet",
+   "blurb": "Rounded painted lip that turns the incoming air smoothly into the fan.",
+   "colour": "#002269",
+   "x_min": 0.0,
+   "x_max": 0.55,
+   "explode_order": 0,
+   "pieces": 26,
+   "triangles": {
+    "heavy": 5472,
+    "light": 2246
+   },
+   "parts": [
+    {
+     "id": "nacelle_lip",
+     "pieces": 1,
+     "material": "nacelle_paint",
+     "rgb": [
+      0.75,
+      0.267,
+      0.755
+     ]
+    },
+    {
+     "id": "acoustic_liner",
+     "pieces": 1,
+     "material": "dark_steel",
+     "rgb": [
+      0.886,
+      0.781,
+      0.362
+     ]
+    },
+    {
+     "id": "lip_bolts",
+     "pieces": 24,
+     "material": "bolt_steel",
+     "rgb": [
+      0.317,
+      0.389,
+      0.826
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fan",
+   "label": "Fan",
+   "blurb": "22 wide-chord carbon blades push most of the thrust round the core.",
+   "colour": "#768693",
+   "x_min": 0.55,
+   "x_max": 1.05,
+   "explode_order": 1,
+   "pieces": 100,
+   "triangles": {
+    "heavy": 11226,
+    "light": 4726
+   },
+   "parts": [
+    {
+     "id": "fan_case",
+     "pieces": 1,
+     "material": "nacelle_paint",
+     "rgb": [
+      0.295,
+      0.854,
+      0.795
+     ]
+    },
+    {
+     "id": "case_flange",
+     "pieces": 1,
+     "material": "titanium",
+     "rgb": [
+      0.324,
+      0.8,
+      0.214
+     ]
+    },
+    {
+     "id": "flange_bolts",
+     "pieces": 36,
+     "material": "bolt_steel",
+     "rgb": [
+      0.722,
+      0.922,
+      0.293
+     ]
+    },
+    {
+     "id": "spinner",
+     "pieces": 1,
+     "material": "dark_steel",
+     "rgb": [
+      0.202,
+      0.752,
+      0.189
+     ]
+    },
+    {
+     "id": "fan_hub",
+     "pieces": 1,
+     "material": "titanium",
+     "rgb": [
+      0.095,
+      0.723,
+      0.836
+     ]
+    },
+    {
+     "id": "fan_blades",
+     "pieces": 22,
+     "material": "carbon_blade",
+     "rgb": [
+      0.596,
+      0.808,
+      0.347
+     ]
+    },
+    {
+     "id": "outlet_guide_vanes",
+     "pieces": 36,
+     "material": "titanium",
+     "rgb": [
+      0.805,
+      0.299,
+      0.261
+     ]
+    },
+    {
+     "id": "core_cowl_front",
+     "pieces": 1,
+     "material": "steel_brushed",
+     "rgb": [
+      0.088,
+      0.373,
+      0.845
+     ]
+    },
+    {
+     "id": "fan_shaft",
+     "pieces": 1,
+     "material": "steel_brushed",
+     "rgb": [
+      0.576,
+      0.156,
+      0.817
+     ]
+    }
+   ]
+  },
+  {
+   "id": "compressor",
+   "label": "Compressor",
+   "blurb": "Five rotor stages squeeze the core air; the open spine window shows them turning.",
+   "colour": "#a8a8aa",
+   "x_min": 1.05,
+   "x_max": 1.95,
+   "explode_order": 2,
+   "pieces": 336,
+   "triangles": {
+    "heavy": 34936,
+    "light": 15720
+   },
+   "parts": [
+    {
+     "id": "comp_casing",
+     "pieces": 1,
+     "material": "steel_brushed",
+     "rgb": [
+      0.923,
+      0.233,
+      0.818
+     ]
+    },
+    {
+     "id": "shaft",
+     "pieces": 1,
+     "material": "steel_brushed",
+     "rgb": [
+      0.732,
+      0.909,
+      0.193
+     ]
+    },
+    {
+     "id": "stiffener_1",
+     "pieces": 1,
+     "material": "titanium",
+     "rgb": [
+      0.276,
+      0.926,
+      0.398
+     ]
+    },
+    {
+     "id": "stiffener_2",
+     "pieces": 1,
+     "material": "titanium",
+     "rgb": [
+      0.111,
+      0.821,
+      0.329
+     ]
+    },
+    {
+     "id": "stiffener_3",
+     "pieces": 1,
+     "material": "titanium",
+     "rgb": [
+      0.657,
+      0.26,
+      0.787
+     ]
+    },
+    {
+     "id": "stiffener_4",
+     "pieces": 1,
+     "material": "titanium",
+     "rgb": [
+      0.115,
+      0.695,
+      0.936
+     ]
+    },
+    {
+     "id": "stiffener_5",
+     "pieces": 1,
+     "material": "titanium",
+     "rgb": [
+      0.872,
+      0.299,
+      0.582
+     ]
+    },
+    {
+     "id": "rotor_disc_1",
+     "pieces": 1,
+     "material": "titanium",
+     "rgb": [
+      0.414,
+      0.828,
+      0.165
+     ]
+    },
+    {
+     "id": "rotor_blades_1",
+     "pieces": 28,
+     "material": "titanium",
+     "rgb": [
+      0.763,
+      0.211,
+      0.484
+     ]
+    },
+    {
+     "id": "stator_vanes_1",
+     "pieces": 30,
+     "material": "steel_brushed",
+     "rgb": [
+      0.23,
+      0.256,
+      0.79
+     ]
+    },
+    {
+     "id": "rotor_disc_2",
+     "pieces": 1,
+     "material": "titanium",
+     "rgb": [
+      0.237,
+      0.701,
+      0.853
+     ]
+    },
+    {
+     "id": "rotor_blades_2",
+     "pieces": 32,
+     "material": "titanium",
+     "rgb": [
+      0.291,
+      0.8,
+      0.579
+     ]
+    },
+    {
+     "id": "stator_vanes_2",
+     "pieces": 34,
+     "material": "steel_brushed",
+     "rgb": [
+      0.13,
+      0.334,
+      0.852
+     ]
+    },
+    {
+     "id": "rotor_disc_3",
+     "pieces": 1,
+     "material": "titanium",
+     "rgb": [
+      0.172,
+      0.092,
+      0.766
+     ]
+    },
+    {
+     "id": "rotor_blades_3",
+     "pieces": 36,
+     "material": "titanium",
+     "rgb": [
+      0.904,
+      0.224,
+      0.88
+     ]
+    },
+    {
+     "id": "stator_vanes_3",
+     "pieces": 38,
+     "material": "steel_brushed",
+     "rgb": [
+      0.769,
+      0.441,
+      0.326
+     ]
+    },
+    {
+     "id": "rotor_disc_4",
+     "pieces": 1,
+     "material": "titanium",
+     "rgb": [
+      0.274,
+      0.752,
+      0.107
+     ]
+    },
+    {
+     "id": "rotor_blades_4",
+     "pieces": 40,
+     "material": "titanium",
+     "rgb": [
+      0.417,
+      0.885,
+      0.254
+     ]
+    },
+    {
+     "id": "stator_vanes_4",
+     "pieces": 42,
+     "material": "steel_brushed",
+     "rgb": [
+      0.695,
+      0.845,
+      0.175
+     ]
+    },
+    {
+     "id": "rotor_disc_5",
+     "pieces": 1,
+     "material": "titanium",
+     "rgb": [
+      0.091,
+      0.618,
+      0.791
+     ]
+    },
+    {
+     "id": "rotor_blades_5",
+     "pieces": 44,
+     "material": "titanium",
+     "rgb": [
+      0.301,
+      0.828,
+      0.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "combustor",
+   "label": "Combustor",
+   "blurb": "18 fuel nozzles feed an annular ceramic-lined flame tube.",
+   "colour": "#d75f00",
+   "x_min": 1.95,
+   "x_max": 2.65,
+   "explode_order": 3,
+   "pieces": 26,
+   "triangles": {
+    "heavy": 6796,
+    "light": 3056
+   },
+   "parts": [
+    {
+     "id": "comb_casing",
+     "pieces": 1,
+     "material": "steel_brushed",
+     "rgb": [
+      0.718,
+      0.383,
+      0.873
+     ]
+    },
+    {
+     "id": "dome",
+     "pieces": 1,
+     "material": "ceramic_liner",
+     "rgb": [
+      0.658,
+      0.879,
+      0.372
+     ]
+    },
+    {
+     "id": "liner_outer",
+     "pieces": 1,
+     "material": "ceramic_liner",
+     "rgb": [
+      0.852,
+      0.257,
+      0.845
+     ]
+    },
+    {
+     "id": "liner_inner",
+     "pieces": 1,
+     "material": "ceramic_liner",
+     "rgb": [
+      0.414,
+      0.937,
+      0.488
+     ]
+    },
+    {
+     "id": "fuel_nozzles",
+     "pieces": 18,
+     "material": "copper_line",
+     "rgb": [
+      0.346,
+      0.784,
+      0.511
+     ]
+    },
+    {
+     "id": "fuel_manifold",
+     "pieces": 1,
+     "material": "copper_line",
+     "rgb": [
+      0.359,
+      0.905,
+      0.436
+     ]
+    },
+    {
+     "id": "igniters",
+     "pieces": 2,
+     "material": "accent_orange",
+     "rgb": [
+      0.516,
+      0.862,
+      0.108
+     ]
+    },
+    {
+     "id": "shaft",
+     "pieces": 1,
+     "material": "steel_brushed",
+     "rgb": [
+      0.253,
+      0.266,
+      0.812
+     ]
+    }
+   ]
+  },
+  {
+   "id": "turbine",
+   "label": "Turbine",
+   "blurb": "One high-pressure and two low-pressure stages pull work back out of the hot gas.",
+   "colour": "#79853c",
+   "x_min": 2.65,
+   "x_max": 3.25,
+   "explode_order": 4,
+   "pieces": 306,
+   "triangles": {
+    "heavy": 24896,
+    "light": 10410
+   },
+   "parts": [
+    {
+     "id": "turb_case",
+     "pieces": 1,
+     "material": "inconel_heat",
+     "rgb": [
+      0.137,
+      0.87,
+      0.654
+     ]
+    },
+    {
+     "id": "front_flange",
+     "pieces": 1,
+     "material": "inconel_heat",
+     "rgb": [
+      0.488,
+      0.757,
+      0.103
+     ]
+    },
+    {
+     "id": "rear_flange",
+     "pieces": 1,
+     "material": "inconel_heat",
+     "rgb": [
+      0.847,
+      0.823,
+      0.148
+     ]
+    },
+    {
+     "id": "front_bolts",
+     "pieces": 40,
+     "material": "bolt_steel",
+     "rgb": [
+      0.909,
+      0.37,
+      0.434
+     ]
+    },
+    {
+     "id": "rear_bolts",
+     "pieces": 48,
+     "material": "bolt_steel",
+     "rgb": [
+      0.263,
+      0.916,
+      0.386
+     ]
+    },
+    {
+     "id": "hpt_disc",
+     "pieces": 1,
+     "material": "inconel_heat",
+     "rgb": [
+      0.56,
+      0.941,
+      0.188
+     ]
+    },
+    {
+     "id": "hpt_blades",
+     "pieces": 60,
+     "material": "inconel_heat",
+     "rgb": [
+      0.9,
+      0.339,
+      0.092
+     ]
+    },
+    {
+     "id": "lpt1_disc",
+     "pieces": 1,
+     "material": "inconel_heat",
+     "rgb": [
+      0.901,
+      0.115,
+      0.891
+     ]
+    },
+    {
+     "id": "lpt1_blades",
+     "pieces": 66,
+     "material": "inconel_heat",
+     "rgb": [
+      0.418,
+      0.743,
+      0.949
+     ]
+    },
+    {
+     "id": "lpt2_disc",
+     "pieces": 1,
+     "material": "inconel_heat",
+     "rgb": [
+      0.453,
+      0.338,
+      0.828
+     ]
+    },
+    {
+     "id": "lpt2_blades",
+     "pieces": 72,
+     "material": "inconel_heat",
+     "rgb": [
+      0.284,
+      0.815,
+      0.284
+     ]
+    },
+    {
+     "id": "exhaust_struts",
+     "pieces": 12,
+     "material": "inconel_heat",
+     "rgb": [
+      0.766,
+      0.32,
+      0.415
+     ]
+    },
+    {
+     "id": "exhaust_hub",
+     "pieces": 1,
+     "material": "dark_steel",
+     "rgb": [
+      0.819,
+      0.323,
+      0.825
+     ]
+    },
+    {
+     "id": "shaft",
+     "pieces": 1,
+     "material": "steel_brushed",
+     "rgb": [
+      0.92,
+      0.187,
+      0.273
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nozzle",
+   "label": "Nozzle",
+   "blurb": "18 hinged petals and 18 seals, driven by nine actuators from one controller, open and close the exit.",
+   "colour": "#3d5a99",
+   "x_min": 3.25,
+   "x_max": 4.1,
+   "explode_order": 5,
+   "pieces": 65,
+   "triangles": {
+    "heavy": 6708,
+    "light": 3018
+   },
+   "parts": [
+    {
+     "id": "actuator_ring",
+     "pieces": 1,
+     "material": "dark_steel",
+     "rgb": [
+      0.295,
+      0.219,
+      0.865
+     ]
+    },
+    {
+     "id": "petals",
+     "pieces": 18,
+     "material": "inconel_heat",
+     "rgb": [
+      0.887,
+      0.244,
+      0.212
+     ]
+    },
+    {
+     "id": "seals",
+     "pieces": 18,
+     "material": "dark_steel",
+     "rgb": [
+      0.189,
+      0.863,
+      0.855
+     ]
+    },
+    {
+     "id": "actuators",
+     "pieces": 9,
+     "material": "steel_brushed",
+     "rgb": [
+      0.662,
+      0.78,
+      0.304
+     ]
+    },
+    {
+     "id": "actuator_rods",
+     "pieces": 9,
+     "material": "accent_orange",
+     "rgb": [
+      0.137,
+      0.8,
+      0.808
+     ]
+    },
+    {
+     "id": "linkages",
+     "pieces": 9,
+     "material": "steel_brushed",
+     "rgb": [
+      0.236,
+      0.758,
+      0.703
+     ]
+    },
+    {
+     "id": "tail_cone",
+     "pieces": 1,
+     "material": "dark_steel",
+     "rgb": [
+      0.298,
+      0.866,
+      0.712
+     ]
+    }
+   ]
+  },
+  {
+   "id": "externals",
+   "label": "Externals",
+   "blurb": "The spine beam, six bypass tubes and the mounts that hang the engine from the airframe.",
+   "colour": "#c9a27a",
+   "x_min": 0.55,
+   "x_max": 3.3,
+   "explode_order": 6,
+   "pieces": 11,
+   "triangles": {
+    "heavy": 9988,
+    "light": 4494
+   },
+   "parts": [
+    {
+     "id": "spine_beam",
+     "pieces": 1,
+     "material": "spine_paint",
+     "rgb": [
+      0.3,
+      0.594,
+      0.843
+     ]
+    },
+    {
+     "id": "front_post",
+     "pieces": 1,
+     "material": "spine_paint",
+     "rgb": [
+      0.353,
+      0.602,
+      0.94
+     ]
+    },
+    {
+     "id": "rear_post",
+     "pieces": 1,
+     "material": "spine_paint",
+     "rgb": [
+      0.861,
+      0.37,
+      0.198
+     ]
+    },
+    {
+     "id": "bypass_tubes",
+     "pieces": 6,
+     "material": "copper_line",
+     "rgb": [
+      0.792,
+      0.106,
+      0.704
+     ]
+    },
+    {
+     "id": "front_mount",
+     "pieces": 1,
+     "material": "olive_drab",
+     "rgb": [
+      0.213,
+      0.838,
+      0.912
+     ]
+    },
+    {
+     "id": "rear_mount",
+     "pieces": 1,
+     "material": "olive_drab",
+     "rgb": [
+      0.21,
+      0.746,
+      0.78
+     ]
+    }
+   ]
+  }
+ ]
+}

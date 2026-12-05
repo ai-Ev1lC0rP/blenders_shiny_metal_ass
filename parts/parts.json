@@ -1,0 +1,1334 @@
+{
+ "meta": {
+  "name": "SPINE-1 open-spine turbofan",
+  "status": "original design, not a copy of any real engine",
+  "units": "metres",
+  "axis": "+X runs from the inlet lip (x=0) to the nozzle exit",
+  "angles": "measured round the X axis: 0 deg = +Y, 90 deg = +Z (top). A part at radius r and angle a sits at (x, r cos a, r sin a)",
+  "rule": "Where a picture and this file disagree, this file wins.",
+  "twin": {
+   "spacing_y": 2.6,
+   "note": "the twin build places two engines 2.6 m apart under a shared pylon"
+  },
+  "moving_parts": "parts marked spins:true turn together round the X axis; nozzle petals and seals swing on their hinges"
+ },
+ "materials": {
+  "nacelle_paint": {
+   "hex": "#002269",
+   "metallic": 0.35,
+   "roughness": 0.32,
+   "note": "PANTONE 280 navy, clear-coated"
+  },
+  "spine_paint": {
+   "hex": "#768693",
+   "metallic": 0.4,
+   "roughness": 0.38,
+   "note": "PANTONE 7544 slate"
+  },
+  "accent_orange": {
+   "hex": "#d75f00",
+   "metallic": 0.1,
+   "roughness": 0.35,
+   "note": "PANTONE 717 safety orange"
+  },
+  "olive_drab": {
+   "hex": "#79853c",
+   "metallic": 0.2,
+   "roughness": 0.5,
+   "note": "PANTONE 7491 olive"
+  },
+  "titanium": {
+   "hex": "#8a8d91",
+   "metallic": 1.0,
+   "roughness": 0.3
+  },
+  "steel_brushed": {
+   "hex": "#a8a8aa",
+   "metallic": 1.0,
+   "roughness": 0.24,
+   "note": "Cool Grey 6 steel"
+  },
+  "inconel_heat": {
+   "hex": "#7a5f4c",
+   "metallic": 1.0,
+   "roughness": 0.38,
+   "note": "heat-tinted nickel alloy"
+  },
+  "carbon_blade": {
+   "hex": "#1c1e23",
+   "metallic": 0.25,
+   "roughness": 0.28
+  },
+  "copper_line": {
+   "hex": "#b5653a",
+   "metallic": 1.0,
+   "roughness": 0.28
+  },
+  "ceramic_liner": {
+   "hex": "#d8d2c4",
+   "metallic": 0.0,
+   "roughness": 0.65
+  },
+  "dark_steel": {
+   "hex": "#3a3d42",
+   "metallic": 1.0,
+   "roughness": 0.42
+  },
+  "bolt_steel": {
+   "hex": "#c9c9cb",
+   "metallic": 1.0,
+   "roughness": 0.2
+  }
+ },
+ "sections": [
+  {
+   "id": "inlet",
+   "label": "Inlet",
+   "envelope": {
+    "x_min": 0.0,
+    "x_max": 0.55,
+    "r_max": 0.73
+   },
+   "blurb": "Rounded painted lip that turns the incoming air smoothly into the fan.",
+   "parts": [
+    {
+     "id": "nacelle_lip",
+     "kind": "lathe",
+     "material": "nacelle_paint",
+     "attaches_to": [
+      "fan.fan_case"
+     ],
+     "profile": [
+      [
+       0.0,
+       0.64
+      ],
+      [
+       0.012,
+       0.675
+      ],
+      [
+       0.04,
+       0.7
+      ],
+      [
+       0.1,
+       0.715
+      ],
+      [
+       0.55,
+       0.72
+      ],
+      [
+       0.55,
+       0.615
+      ],
+      [
+       0.12,
+       0.605
+      ],
+      [
+       0.03,
+       0.615
+      ],
+      [
+       0.008,
+       0.625
+      ]
+     ]
+    },
+    {
+     "id": "acoustic_liner",
+     "kind": "ring",
+     "material": "dark_steel",
+     "attaches_to": [
+      "inlet.nacelle_lip"
+     ],
+     "x": 0.12,
+     "length": 0.43,
+     "r_inner": 0.595,
+     "r_outer": 0.605
+    },
+    {
+     "id": "lip_bolts",
+     "kind": "bolt_ring",
+     "material": "bolt_steel",
+     "attaches_to": [
+      "inlet.nacelle_lip"
+     ],
+     "embeds_in": [
+      "inlet.nacelle_lip"
+     ],
+     "count": 24,
+     "x": 0.52,
+     "length": 0.03,
+     "radius": 0.668,
+     "size": 0.018
+    }
+   ]
+  },
+  {
+   "id": "fan",
+   "label": "Fan",
+   "envelope": {
+    "x_min": 0.55,
+    "x_max": 1.05,
+    "r_max": 0.73
+   },
+   "blurb": "22 wide-chord carbon blades push most of the thrust round the core.",
+   "parts": [
+    {
+     "id": "fan_case",
+     "kind": "ring",
+     "material": "nacelle_paint",
+     "attaches_to": [
+      "inlet.nacelle_lip"
+     ],
+     "x": 0.55,
+     "length": 0.5,
+     "r_inner": 0.605,
+     "r_outer": 0.68,
+     "r_inner_end": 0.6,
+     "r_outer_end": 0.66
+    },
+    {
+     "id": "case_flange",
+     "kind": "ring",
+     "material": "titanium",
+     "attaches_to": [
+      "fan.fan_case"
+     ],
+     "x": 0.55,
+     "length": 0.02,
+     "r_inner": 0.68,
+     "r_outer": 0.71
+    },
+    {
+     "id": "flange_bolts",
+     "kind": "bolt_ring",
+     "material": "bolt_steel",
+     "attaches_to": [
+      "fan.case_flange"
+     ],
+     "embeds_in": [
+      "fan.case_flange"
+     ],
+     "count": 36,
+     "x": 0.555,
+     "length": 0.03,
+     "radius": 0.695,
+     "size": 0.016
+    },
+    {
+     "id": "spinner",
+     "kind": "lathe",
+     "material": "dark_steel",
+     "attaches_to": [
+      "fan.fan_hub"
+     ],
+     "profile": [
+      [
+       0.55,
+       0.0
+      ],
+      [
+       0.58,
+       0.05
+      ],
+      [
+       0.63,
+       0.1
+      ],
+      [
+       0.7,
+       0.15
+      ],
+      [
+       0.76,
+       0.178
+      ],
+      [
+       0.8,
+       0.185
+      ],
+      [
+       0.8,
+       0.0
+      ]
+     ],
+     "spins": true
+    },
+    {
+     "id": "fan_hub",
+     "kind": "ring",
+     "material": "titanium",
+     "attaches_to": [
+      "fan.fan_shaft"
+     ],
+     "x": 0.8,
+     "length": 0.12,
+     "r_inner": 0.08,
+     "r_outer": 0.19,
+     "spins": true
+    },
+    {
+     "id": "fan_blades",
+     "kind": "blade_array",
+     "material": "carbon_blade",
+     "attaches_to": [
+      "fan.fan_hub"
+     ],
+     "count": 22,
+     "x": 0.81,
+     "length": 0.1,
+     "r_root": 0.19,
+     "r_tip": 0.595,
+     "chord": 0.16,
+     "thickness": 0.014,
+     "twist_deg": 42,
+     "stagger_deg": 35,
+     "spins": true
+    },
+    {
+     "id": "outlet_guide_vanes",
+     "kind": "blade_array",
+     "material": "titanium",
+     "attaches_to": [
+      "fan.core_cowl_front"
+     ],
+     "count": 36,
+     "x": 0.95,
+     "length": 0.06,
+     "r_root": 0.3,
+     "r_tip": 0.6,
+     "chord": 0.06,
+     "thickness": 0.008,
+     "twist_deg": 0,
+     "stagger_deg": 8
+    },
+    {
+     "id": "core_cowl_front",
+     "kind": "ring",
+     "material": "steel_brushed",
+     "attaches_to": [
+      "compressor.comp_casing"
+     ],
+     "x": 0.93,
+     "length": 0.12,
+     "r_inner": 0.26,
+     "r_outer": 0.3
+    },
+    {
+     "id": "fan_shaft",
+     "kind": "ring",
+     "material": "steel_brushed",
+     "attaches_to": [
+      "compressor.shaft"
+     ],
+     "x": 0.8,
+     "length": 0.25,
+     "r_inner": 0.03,
+     "r_outer": 0.08,
+     "spins": true
+    }
+   ]
+  },
+  {
+   "id": "compressor",
+   "label": "Compressor",
+   "envelope": {
+    "x_min": 1.05,
+    "x_max": 1.95,
+    "r_max": 0.45
+   },
+   "blurb": "Five rotor stages squeeze the core air; the open spine window shows them turning.",
+   "parts": [
+    {
+     "id": "comp_casing",
+     "kind": "ring",
+     "material": "steel_brushed",
+     "attaches_to": [
+      "fan.core_cowl_front"
+     ],
+     "x": 1.05,
+     "length": 0.9,
+     "r_inner": 0.3,
+     "r_outer": 0.34,
+     "r_inner_end": 0.24,
+     "r_outer_end": 0.28,
+     "arc_deg": 300,
+     "gap_center_deg": 90,
+     "note": "open spine: 60 degree window along the top shows the rotors"
+    },
+    {
+     "id": "shaft",
+     "kind": "ring",
+     "material": "steel_brushed",
+     "attaches_to": [
+      "fan.fan_shaft"
+     ],
+     "x": 1.05,
+     "length": 0.9,
+     "r_inner": 0.03,
+     "r_outer": 0.08,
+     "spins": true
+    },
+    {
+     "id": "stiffener_1",
+     "kind": "ring",
+     "material": "titanium",
+     "attaches_to": [
+      "compressor.comp_casing"
+     ],
+     "x": 1.15,
+     "length": 0.02,
+     "r_inner": 0.3333,
+     "r_outer": 0.3583,
+     "r_inner_end": 0.332,
+     "r_outer_end": 0.357,
+     "arc_deg": 300,
+     "gap_center_deg": 90
+    },
+    {
+     "id": "stiffener_2",
+     "kind": "ring",
+     "material": "titanium",
+     "attaches_to": [
+      "compressor.comp_casing"
+     ],
+     "x": 1.32,
+     "length": 0.02,
+     "r_inner": 0.322,
+     "r_outer": 0.347,
+     "r_inner_end": 0.3207,
+     "r_outer_end": 0.3457,
+     "arc_deg": 300,
+     "gap_center_deg": 90
+    },
+    {
+     "id": "stiffener_3",
+     "kind": "ring",
+     "material": "titanium",
+     "attaches_to": [
+      "compressor.comp_casing"
+     ],
+     "x": 1.49,
+     "length": 0.02,
+     "r_inner": 0.3107,
+     "r_outer": 0.3357,
+     "r_inner_end": 0.3093,
+     "r_outer_end": 0.3343,
+     "arc_deg": 300,
+     "gap_center_deg": 90
+    },
+    {
+     "id": "stiffener_4",
+     "kind": "ring",
+     "material": "titanium",
+     "attaches_to": [
+      "compressor.comp_casing"
+     ],
+     "x": 1.66,
+     "length": 0.02,
+     "r_inner": 0.2993,
+     "r_outer": 0.3243,
+     "r_inner_end": 0.298,
+     "r_outer_end": 0.323,
+     "arc_deg": 300,
+     "gap_center_deg": 90
+    },
+    {
+     "id": "stiffener_5",
+     "kind": "ring",
+     "material": "titanium",
+     "attaches_to": [
+      "compressor.comp_casing"
+     ],
+     "x": 1.83,
+     "length": 0.02,
+     "r_inner": 0.288,
+     "r_outer": 0.313,
+     "r_inner_end": 0.2867,
+     "r_outer_end": 0.3117,
+     "arc_deg": 300,
+     "gap_center_deg": 90
+    },
+    {
+     "id": "rotor_disc_1",
+     "kind": "ring",
+     "material": "titanium",
+     "attaches_to": [
+      "compressor.shaft"
+     ],
+     "x": 1.1,
+     "length": 0.06,
+     "r_inner": 0.08,
+     "r_outer": 0.17,
+     "spins": true
+    },
+    {
+     "id": "rotor_blades_1",
+     "kind": "blade_array",
+     "material": "titanium",
+     "attaches_to": [
+      "compressor.rotor_disc_1"
+     ],
+     "count": 28,
+     "x": 1.105,
+     "length": 0.05,
+     "r_root": 0.17,
+     "r_tip": 0.287,
+     "chord": 0.06,
+     "thickness": 0.006,
+     "twist_deg": 30,
+     "stagger_deg": 40,
+     "spins": true
+    },
+    {
+     "id": "stator_vanes_1",
+     "kind": "blade_array",
+     "material": "steel_brushed",
+     "attaches_to": [
+      "compressor.comp_casing"
+     ],
+     "count": 30,
+     "x": 1.185,
+     "length": 0.05,
+     "r_root": 0.18,
+     "r_tip": 0.2877,
+     "chord": 0.055,
+     "thickness": 0.005,
+     "twist_deg": 10,
+     "stagger_deg": -30
+    },
+    {
+     "id": "rotor_disc_2",
+     "kind": "ring",
+     "material": "titanium",
+     "attaches_to": [
+      "compressor.shaft"
+     ],
+     "x": 1.27,
+     "length": 0.06,
+     "r_inner": 0.08,
+     "r_outer": 0.175,
+     "spins": true
+    },
+    {
+     "id": "rotor_blades_2",
+     "kind": "blade_array",
+     "material": "titanium",
+     "attaches_to": [
+      "compressor.rotor_disc_2"
+     ],
+     "count": 32,
+     "x": 1.275,
+     "length": 0.05,
+     "r_root": 0.175,
+     "r_tip": 0.2757,
+     "chord": 0.06,
+     "thickness": 0.006,
+     "twist_deg": 30,
+     "stagger_deg": 40,
+     "spins": true
+    },
+    {
+     "id": "stator_vanes_2",
+     "kind": "blade_array",
+     "material": "steel_brushed",
+     "attaches_to": [
+      "compressor.comp_casing"
+     ],
+     "count": 34,
+     "x": 1.355,
+     "length": 0.05,
+     "r_root": 0.185,
+     "r_tip": 0.2763,
+     "chord": 0.055,
+     "thickness": 0.005,
+     "twist_deg": 10,
+     "stagger_deg": -30
+    },
+    {
+     "id": "rotor_disc_3",
+     "kind": "ring",
+     "material": "titanium",
+     "attaches_to": [
+      "compressor.shaft"
+     ],
+     "x": 1.44,
+     "length": 0.06,
+     "r_inner": 0.08,
+     "r_outer": 0.18,
+     "spins": true
+    },
+    {
+     "id": "rotor_blades_3",
+     "kind": "blade_array",
+     "material": "titanium",
+     "attaches_to": [
+      "compressor.rotor_disc_3"
+     ],
+     "count": 36,
+     "x": 1.445,
+     "length": 0.05,
+     "r_root": 0.18,
+     "r_tip": 0.2643,
+     "chord": 0.06,
+     "thickness": 0.006,
+     "twist_deg": 30,
+     "stagger_deg": 40,
+     "spins": true
+    },
+    {
+     "id": "stator_vanes_3",
+     "kind": "blade_array",
+     "material": "steel_brushed",
+     "attaches_to": [
+      "compressor.comp_casing"
+     ],
+     "count": 38,
+     "x": 1.525,
+     "length": 0.05,
+     "r_root": 0.19,
+     "r_tip": 0.265,
+     "chord": 0.055,
+     "thickness": 0.005,
+     "twist_deg": 10,
+     "stagger_deg": -30
+    },
+    {
+     "id": "rotor_disc_4",
+     "kind": "ring",
+     "material": "titanium",
+     "attaches_to": [
+      "compressor.shaft"
+     ],
+     "x": 1.61,
+     "length": 0.06,
+     "r_inner": 0.08,
+     "r_outer": 0.185,
+     "spins": true
+    },
+    {
+     "id": "rotor_blades_4",
+     "kind": "blade_array",
+     "material": "titanium",
+     "attaches_to": [
+      "compressor.rotor_disc_4"
+     ],
+     "count": 40,
+     "x": 1.615,
+     "length": 0.05,
+     "r_root": 0.185,
+     "r_tip": 0.253,
+     "chord": 0.06,
+     "thickness": 0.006,
+     "twist_deg": 30,
+     "stagger_deg": 40,
+     "spins": true
+    },
+    {
+     "id": "stator_vanes_4",
+     "kind": "blade_array",
+     "material": "steel_brushed",
+     "attaches_to": [
+      "compressor.comp_casing"
+     ],
+     "count": 42,
+     "x": 1.695,
+     "length": 0.05,
+     "r_root": 0.195,
+     "r_tip": 0.2537,
+     "chord": 0.055,
+     "thickness": 0.005,
+     "twist_deg": 10,
+     "stagger_deg": -30
+    },
+    {
+     "id": "rotor_disc_5",
+     "kind": "ring",
+     "material": "titanium",
+     "attaches_to": [
+      "compressor.shaft"
+     ],
+     "x": 1.78,
+     "length": 0.06,
+     "r_inner": 0.08,
+     "r_outer": 0.19,
+     "spins": true
+    },
+    {
+     "id": "rotor_blades_5",
+     "kind": "blade_array",
+     "material": "titanium",
+     "attaches_to": [
+      "compressor.rotor_disc_5"
+     ],
+     "count": 44,
+     "x": 1.785,
+     "length": 0.05,
+     "r_root": 0.19,
+     "r_tip": 0.2417,
+     "chord": 0.06,
+     "thickness": 0.006,
+     "twist_deg": 30,
+     "stagger_deg": 40,
+     "spins": true
+    }
+   ]
+  },
+  {
+   "id": "combustor",
+   "label": "Combustor",
+   "envelope": {
+    "x_min": 1.95,
+    "x_max": 2.65,
+    "r_max": 0.45
+   },
+   "blurb": "18 fuel nozzles feed an annular ceramic-lined flame tube.",
+   "parts": [
+    {
+     "id": "comb_casing",
+     "kind": "lathe",
+     "material": "steel_brushed",
+     "attaches_to": [
+      "compressor.comp_casing"
+     ],
+     "profile": [
+      [
+       1.95,
+       0.24
+      ],
+      [
+       1.95,
+       0.28
+      ],
+      [
+       2.05,
+       0.34
+      ],
+      [
+       2.55,
+       0.34
+      ],
+      [
+       2.65,
+       0.31
+      ],
+      [
+       2.65,
+       0.27
+      ],
+      [
+       2.55,
+       0.3
+      ],
+      [
+       2.05,
+       0.3
+      ]
+     ],
+     "arc_deg": 300,
+     "gap_center_deg": 90
+    },
+    {
+     "id": "dome",
+     "kind": "ring",
+     "material": "ceramic_liner",
+     "attaches_to": [
+      "combustor.liner_outer",
+      "combustor.liner_inner"
+     ],
+     "x": 2.05,
+     "length": 0.03,
+     "r_inner": 0.155,
+     "r_outer": 0.265
+    },
+    {
+     "id": "liner_outer",
+     "kind": "ring",
+     "material": "ceramic_liner",
+     "attaches_to": [
+      "combustor.dome"
+     ],
+     "x": 2.08,
+     "length": 0.45,
+     "r_inner": 0.255,
+     "r_outer": 0.265
+    },
+    {
+     "id": "liner_inner",
+     "kind": "ring",
+     "material": "ceramic_liner",
+     "attaches_to": [
+      "combustor.dome"
+     ],
+     "x": 2.08,
+     "length": 0.45,
+     "r_inner": 0.155,
+     "r_outer": 0.165
+    },
+    {
+     "id": "fuel_nozzles",
+     "kind": "radial_rod",
+     "material": "copper_line",
+     "attaches_to": [
+      "combustor.fuel_manifold",
+      "combustor.dome"
+     ],
+     "embeds_in": [
+      "combustor.comb_casing",
+      "combustor.dome"
+     ],
+     "count": 18,
+     "x": 2.043,
+     "size": 0.014,
+     "r_inner": 0.21,
+     "r_outer": 0.37
+    },
+    {
+     "id": "fuel_manifold",
+     "kind": "ring",
+     "material": "copper_line",
+     "attaches_to": [
+      "combustor.fuel_nozzles"
+     ],
+     "x": 2.036,
+     "length": 0.014,
+     "r_inner": 0.37,
+     "r_outer": 0.39
+    },
+    {
+     "id": "igniters",
+     "kind": "radial_rod",
+     "material": "accent_orange",
+     "attaches_to": [
+      "combustor.comb_casing"
+     ],
+     "embeds_in": [
+      "combustor.comb_casing"
+     ],
+     "count": 2,
+     "angle_offset_deg": 135,
+     "x": 2.2,
+     "size": 0.022,
+     "r_inner": 0.27,
+     "r_outer": 0.4
+    },
+    {
+     "id": "shaft",
+     "kind": "ring",
+     "material": "steel_brushed",
+     "attaches_to": [
+      "compressor.shaft"
+     ],
+     "x": 1.95,
+     "length": 0.7,
+     "r_inner": 0.03,
+     "r_outer": 0.08,
+     "spins": true
+    }
+   ]
+  },
+  {
+   "id": "turbine",
+   "label": "Turbine",
+   "envelope": {
+    "x_min": 2.65,
+    "x_max": 3.25,
+    "r_max": 0.45
+   },
+   "blurb": "One high-pressure and two low-pressure stages pull work back out of the hot gas.",
+   "parts": [
+    {
+     "id": "turb_case",
+     "kind": "ring",
+     "material": "inconel_heat",
+     "attaches_to": [
+      "combustor.comb_casing"
+     ],
+     "x": 2.65,
+     "length": 0.6,
+     "r_inner": 0.27,
+     "r_outer": 0.31,
+     "r_inner_end": 0.31,
+     "r_outer_end": 0.35
+    },
+    {
+     "id": "front_flange",
+     "kind": "ring",
+     "material": "inconel_heat",
+     "attaches_to": [
+      "turbine.turb_case"
+     ],
+     "x": 2.65,
+     "length": 0.02,
+     "r_inner": 0.31,
+     "r_outer": 0.345
+    },
+    {
+     "id": "rear_flange",
+     "kind": "ring",
+     "material": "inconel_heat",
+     "attaches_to": [
+      "turbine.turb_case"
+     ],
+     "x": 3.23,
+     "length": 0.02,
+     "r_inner": 0.35,
+     "r_outer": 0.385
+    },
+    {
+     "id": "front_bolts",
+     "kind": "bolt_ring",
+     "material": "bolt_steel",
+     "attaches_to": [
+      "turbine.front_flange"
+     ],
+     "embeds_in": [
+      "turbine.front_flange"
+     ],
+     "count": 40,
+     "x": 2.65,
+     "length": 0.03,
+     "radius": 0.33,
+     "size": 0.012
+    },
+    {
+     "id": "rear_bolts",
+     "kind": "bolt_ring",
+     "material": "bolt_steel",
+     "attaches_to": [
+      "turbine.rear_flange"
+     ],
+     "embeds_in": [
+      "turbine.rear_flange"
+     ],
+     "count": 48,
+     "x": 3.22,
+     "length": 0.03,
+     "radius": 0.37,
+     "size": 0.012
+    },
+    {
+     "id": "hpt_disc",
+     "kind": "ring",
+     "material": "inconel_heat",
+     "attaches_to": [
+      "turbine.shaft"
+     ],
+     "x": 2.7,
+     "length": 0.07,
+     "r_inner": 0.08,
+     "r_outer": 0.2,
+     "spins": true
+    },
+    {
+     "id": "hpt_blades",
+     "kind": "blade_array",
+     "material": "inconel_heat",
+     "attaches_to": [
+      "turbine.hpt_disc"
+     ],
+     "count": 60,
+     "x": 2.71,
+     "length": 0.05,
+     "r_root": 0.2,
+     "r_tip": 0.2723,
+     "chord": 0.055,
+     "thickness": 0.012,
+     "twist_deg": 20,
+     "stagger_deg": -35,
+     "spins": true
+    },
+    {
+     "id": "lpt1_disc",
+     "kind": "ring",
+     "material": "inconel_heat",
+     "attaches_to": [
+      "turbine.shaft"
+     ],
+     "x": 2.88,
+     "length": 0.06,
+     "r_inner": 0.08,
+     "r_outer": 0.19,
+     "spins": true
+    },
+    {
+     "id": "lpt1_blades",
+     "kind": "blade_array",
+     "material": "inconel_heat",
+     "attaches_to": [
+      "turbine.lpt1_disc"
+     ],
+     "count": 66,
+     "x": 2.885,
+     "length": 0.05,
+     "r_root": 0.19,
+     "r_tip": 0.284,
+     "chord": 0.05,
+     "thickness": 0.01,
+     "twist_deg": 22,
+     "stagger_deg": -38,
+     "spins": true
+    },
+    {
+     "id": "lpt2_disc",
+     "kind": "ring",
+     "material": "inconel_heat",
+     "attaches_to": [
+      "turbine.shaft"
+     ],
+     "x": 3.03,
+     "length": 0.06,
+     "r_inner": 0.08,
+     "r_outer": 0.19,
+     "spins": true
+    },
+    {
+     "id": "lpt2_blades",
+     "kind": "blade_array",
+     "material": "inconel_heat",
+     "attaches_to": [
+      "turbine.lpt2_disc"
+     ],
+     "count": 72,
+     "x": 3.035,
+     "length": 0.05,
+     "r_root": 0.19,
+     "r_tip": 0.294,
+     "chord": 0.05,
+     "thickness": 0.01,
+     "twist_deg": 24,
+     "stagger_deg": -40,
+     "spins": true
+    },
+    {
+     "id": "exhaust_struts",
+     "kind": "blade_array",
+     "material": "inconel_heat",
+     "attaches_to": [
+      "turbine.exhaust_hub",
+      "turbine.turb_case"
+     ],
+     "count": 12,
+     "x": 3.15,
+     "length": 0.06,
+     "r_root": 0.12,
+     "r_tip": 0.3033,
+     "chord": 0.06,
+     "thickness": 0.012,
+     "twist_deg": 0,
+     "stagger_deg": 0
+    },
+    {
+     "id": "exhaust_hub",
+     "kind": "ring",
+     "material": "dark_steel",
+     "attaches_to": [
+      "turbine.shaft"
+     ],
+     "x": 3.12,
+     "length": 0.13,
+     "r_inner": 0.08,
+     "r_outer": 0.12
+    },
+    {
+     "id": "shaft",
+     "kind": "ring",
+     "material": "steel_brushed",
+     "attaches_to": [
+      "combustor.shaft"
+     ],
+     "x": 2.65,
+     "length": 0.47,
+     "r_inner": 0.03,
+     "r_outer": 0.08,
+     "spins": true
+    }
+   ]
+  },
+  {
+   "id": "nozzle",
+   "label": "Nozzle",
+   "envelope": {
+    "x_min": 3.25,
+    "x_max": 4.1,
+    "r_max": 0.55
+   },
+   "blurb": "18 hinged petals and 18 seals, driven by nine actuators from one controller, open and close the exit.",
+   "parts": [
+    {
+     "id": "actuator_ring",
+     "kind": "ring",
+     "material": "dark_steel",
+     "attaches_to": [
+      "turbine.rear_flange"
+     ],
+     "x": 3.25,
+     "length": 0.08,
+     "r_inner": 0.35,
+     "r_outer": 0.41
+    },
+    {
+     "id": "petals",
+     "kind": "petal_array",
+     "material": "inconel_heat",
+     "attaches_to": [
+      "nozzle.actuator_ring"
+     ],
+     "count": 18,
+     "x": 3.33,
+     "length": 0.7,
+     "r_start": 0.345,
+     "r_end": 0.28,
+     "r_end_open": 0.3901,
+     "open_deg": 9.0,
+     "width_start": 0.1252,
+     "width_end": 0.1016,
+     "thickness": 0.012
+    },
+    {
+     "id": "seals",
+     "kind": "petal_array",
+     "material": "dark_steel",
+     "attaches_to": [
+      "nozzle.petals"
+     ],
+     "count": 18,
+     "angle_offset_deg": 10,
+     "x": 3.33,
+     "length": 0.7,
+     "r_start": 0.336,
+     "r_end": 0.271,
+     "r_end_open": 0.3811,
+     "open_deg": 9.0,
+     "width_start": 0.08,
+     "width_end": 0.07,
+     "thickness": 0.006
+    },
+    {
+     "id": "actuators",
+     "kind": "axial_rod",
+     "material": "steel_brushed",
+     "attaches_to": [
+      "nozzle.actuator_ring"
+     ],
+     "count": 9,
+     "x": 3.25,
+     "length": 0.4,
+     "radius": 0.43,
+     "size": 0.04
+    },
+    {
+     "id": "actuator_rods",
+     "kind": "axial_rod",
+     "material": "accent_orange",
+     "attaches_to": [
+      "nozzle.actuators"
+     ],
+     "count": 9,
+     "x": 3.65,
+     "length": 0.2,
+     "radius": 0.43,
+     "size": 0.018
+    },
+    {
+     "id": "linkages",
+     "kind": "radial_rod",
+     "material": "steel_brushed",
+     "attaches_to": [
+      "nozzle.actuator_rods",
+      "nozzle.petals"
+     ],
+     "embeds_in": [
+      "nozzle.petals",
+      "nozzle.seals",
+      "nozzle.actuator_rods"
+     ],
+     "count": 9,
+     "x": 3.84,
+     "size": 0.016,
+     "r_inner": 0.31,
+     "r_outer": 0.43
+    },
+    {
+     "id": "tail_cone",
+     "kind": "lathe",
+     "material": "dark_steel",
+     "attaches_to": [
+      "turbine.exhaust_hub"
+     ],
+     "profile": [
+      [
+       3.25,
+       0.0
+      ],
+      [
+       3.25,
+       0.12
+      ],
+      [
+       3.45,
+       0.112
+      ],
+      [
+       3.65,
+       0.085
+      ],
+      [
+       3.82,
+       0.04
+      ],
+      [
+       3.88,
+       0.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "externals",
+   "label": "Externals",
+   "envelope": {
+    "x_min": 0.55,
+    "x_max": 3.3,
+    "r_max": 0.76
+   },
+   "blurb": "The spine beam, six bypass tubes and the mounts that hang the engine from the airframe.",
+   "parts": [
+    {
+     "id": "spine_beam",
+     "kind": "box",
+     "material": "spine_paint",
+     "attaches_to": [
+      "externals.front_post",
+      "externals.rear_post"
+     ],
+     "x": 1.02,
+     "length": 2.08,
+     "angle_deg": 90,
+     "r_inner": 0.42,
+     "r_outer": 0.48,
+     "width": 0.09
+    },
+    {
+     "id": "front_post",
+     "kind": "radial_rod",
+     "material": "spine_paint",
+     "attaches_to": [
+      "fan.core_cowl_front",
+      "externals.spine_beam"
+     ],
+     "count": 1,
+     "angle_offset_deg": 90,
+     "x": 1.04,
+     "size": 0.05,
+     "r_inner": 0.3,
+     "r_outer": 0.42
+    },
+    {
+     "id": "rear_post",
+     "kind": "radial_rod",
+     "material": "spine_paint",
+     "attaches_to": [
+      "turbine.turb_case",
+      "externals.spine_beam"
+     ],
+     "count": 1,
+     "angle_offset_deg": 90,
+     "x": 3.0,
+     "size": 0.05,
+     "r_inner": 0.336,
+     "r_outer": 0.42
+    },
+    {
+     "id": "bypass_tubes",
+     "kind": "tube",
+     "material": "copper_line",
+     "attaches_to": [
+      "fan.fan_case",
+      "turbine.turb_case"
+     ],
+     "embeds_in": [
+      "fan.fan_case",
+      "turbine.turb_case"
+     ],
+     "angles_deg": [
+      20,
+      55,
+      125,
+      160,
+      225,
+      315
+     ],
+     "tube_radius": 0.022,
+     "path": [
+      [
+       0.98,
+       0.65
+      ],
+      [
+       1.1,
+       0.7
+      ],
+      [
+       1.9,
+       0.62
+      ],
+      [
+       2.6,
+       0.5
+      ],
+      [
+       3.1,
+       0.4
+      ],
+      [
+       3.2,
+       0.37
+      ]
+     ]
+    },
+    {
+     "id": "front_mount",
+     "kind": "box",
+     "material": "olive_drab",
+     "attaches_to": [
+      "fan.fan_case"
+     ],
+     "embeds_in": [
+      "fan.fan_case"
+     ],
+     "x": 0.64,
+     "length": 0.12,
+     "angle_deg": 90,
+     "r_inner": 0.67,
+     "r_outer": 0.75,
+     "width": 0.12
+    },
+    {
+     "id": "rear_mount",
+     "kind": "box",
+     "material": "olive_drab",
+     "attaches_to": [
+      "externals.spine_beam"
+     ],
+     "x": 2.8,
+     "length": 0.14,
+     "angle_deg": 90,
+     "r_inner": 0.48,
+     "r_outer": 0.56,
+     "width": 0.1
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  "The concept art shows the spine window wider at the combustor; the file keeps one 60 degree window for every casing so the spine beam can run straight.",
+  "Bypass tubes end on the turbine rear flange, not the nozzle ring, because the nozzle ring moves with the actuators.",
+  "The fuel manifold is a full ring even under the spine window; the spine beam sits 3 cm above it."
+ ]
+}

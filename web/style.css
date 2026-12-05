@@ -1,0 +1,69 @@
+/* Brand palette: PANTONE 280 navy, Cool Grey 6, 7491 olive, 7544 slate, 717 orange */
+:root {
+  --navy: #002269;
+  --grey: #a8a8aa;
+  --olive: #79853c;
+  --slate: #768693;
+  --orange: #d75f00;
+  --ink: #050a17;
+  --panel: #0b1430;
+  --text: #e9ecf2;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--ink); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+h1, h2, h3 { margin: 0; letter-spacing: 0.02em; }
+
+/* Hero */
+.hero { position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: #000 url("assets/hero.jpg") center / cover no-repeat; }
+.hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 34, 105, 0.85) 0%, rgba(0, 34, 105, 0.35) 45%, rgba(0, 0, 0, 0) 70%); }
+.hero-copy { position: absolute; left: 6vw; bottom: 14vh; max-width: 34rem; }
+.eyebrow { color: var(--grey); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.18em; }
+.hero h1 { font-size: clamp(3rem, 9vw, 7rem); line-height: 0.95; }
+.lede { font-size: 1.15rem; color: #d3d7e0; }
+.hero-actions { display: flex; gap: 0.8rem; margin-top: 1.5rem; }
+
+.btn { border: 1px solid var(--grey); background: transparent; color: var(--text); padding: 0.75rem 1.4rem; border-radius: 2px; font-weight: 600; cursor: pointer; text-decoration: none; font-size: 0.95rem; }
+.btn.primary { background: var(--orange); border-color: var(--orange); color: #fff; }
+.btn.primary:hover { filter: brightness(1.1); }
+.btn.ghost:hover, .btn.small:hover { border-color: #fff; }
+.btn.small { padding: 0.4rem 0.8rem; font-size: 0.85rem; }
+.btn.small.on { background: var(--slate); border-color: var(--slate); }
+
+/* Viewer */
+.explore { display: grid; grid-template-columns: 1fr 340px; min-height: 100vh; }
+.viewer { position: relative; background: radial-gradient(ellipse at 50% 40%, #13224b 0%, var(--ink) 70%); }
+#three { width: 100%; height: 100%; display: block; min-height: 70vh; cursor: grab; }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--grey); pointer-events: none; }
+.toolbar { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; background: rgba(5, 10, 23, 0.72); padding: 0.6rem 0.8rem; border: 1px solid rgba(168, 168, 170, 0.25); }
+.seg { display: inline-flex; border: 1px solid var(--grey); }
+.seg button { background: transparent; color: var(--text); border: 0; padding: 0.4rem 0.8rem; cursor: pointer; font-size: 0.85rem; }
+.seg button.on { background: var(--navy); box-shadow: inset 0 -2px 0 var(--orange); }
+.slider { display: inline-flex; gap: 0.5rem; align-items: center; font-size: 0.85rem; color: var(--grey); }
+.slider input { accent-color: var(--orange); width: 160px; }
+
+.panel { background: var(--panel); padding: 2rem 1.5rem; border-left: 4px solid var(--navy); }
+.panel h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--grey); margin-bottom: 1rem; }
+#sections { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+#sections li { display: flex; align-items: center; gap: 0.7rem; padding: 0.55rem 0.4rem; cursor: pointer; border-bottom: 1px solid rgba(168, 168, 170, 0.12); }
+#sections li:hover, #sections li.on { background: rgba(118, 134, 147, 0.18); }
+#sections .chip { width: 14px; height: 14px; flex: none; }
+#sections .count { margin-left: auto; color: var(--grey); font-size: 0.8rem; }
+.info h3 { color: #fff; margin-bottom: 0.4rem; }
+.info p { color: #c6cbd6; margin: 0.3rem 0; }
+.info table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 0.6rem; }
+.info td { padding: 0.2rem 0; border-bottom: 1px solid rgba(168, 168, 170, 0.12); }
+.info td:last-child { text-align: right; color: var(--grey); }
+
+/* Numbers */
+.numbers { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--navy); }
+.numbers div { padding: 2.5rem 1.5rem; border-right: 1px solid rgba(168, 168, 170, 0.25); }
+.numbers b { display: block; font-size: 2.6rem; color: #fff; }
+.numbers span { color: var(--grey); text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.14em; }
+footer { padding: 2rem 6vw; color: var(--grey); font-size: 0.85rem; }
+
+@media (max-width: 900px) {
+  .explore { grid-template-columns: 1fr; }
+  .panel { border-left: 0; border-top: 4px solid var(--navy); }
+  .numbers { grid-template-columns: repeat(2, 1fr); }
+}

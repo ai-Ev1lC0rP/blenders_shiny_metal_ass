@@ -1,0 +1,5 @@
+out/
+renders/
+judge/
+__pycache__/
+*.blend1
